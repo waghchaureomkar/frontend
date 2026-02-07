@@ -2,7 +2,7 @@
 import { TextField } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
-import MDBox from "../MDBox";
+import MDBox from "@/components/MDBox";
 import MDTypography from "../MDTypography";
 import MDProgress from "../MDProgress";
 

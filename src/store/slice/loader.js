@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   isLoading: false,
+  open: false,
 };
 
 const loaderSlice = createSlice({
@@ -10,6 +11,7 @@ const loaderSlice = createSlice({
   reducers: {
     setLoader: (state, action) => {
       state.isLoading = action.payload;
+      state.open = action.payload;
     },
   },
 });

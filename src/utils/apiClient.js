@@ -1,35 +1,37 @@
 /**
  * API Client for making HTTP requests
+ * Now uses enhanced axiosInstance with interceptors
  */
 
-import axios from "axios";
-import { envConfig } from "@/config";
+import axiosInstance from "./axiosInstance";
 
-const { URL } = envConfig;
-
-export const apiClient = async ({ url, method = "GET", data = {}, port = 4000, headers = {} }) => {
+export const apiClient = async ({
+  url,
+  method = "GET",
+  data = {},
+  headers = {},
+  showLoader = true,
+}) => {
   try {
-    const baseURL = `${URL}:${port}/`;
-
     const config = {
       method,
-      url: `${baseURL}${url}`,
-      headers: {
-        "Content-Type": "application/json",
-        ...headers,
-      },
+      url,
+      headers,
+      showLoader, // Control loader visibility
     };
 
-    if (method.toLowerCase() !== "get") {
+    // Add data based on method
+    if (method.toLowerCase() !== "get" && method.toLowerCase() !== "delete") {
       config.data = data;
-    } else {
+    } else if (method.toLowerCase() === "get") {
       config.params = data;
     }
 
-    const response = await axios(config);
+    const response = await axiosInstance(config);
     return response.data;
   } catch (error) {
-    console.error("API Client Error:", error);
+    // Error handling is done by interceptors
+    // Just re-throw the error
     throw error;
   }
 };

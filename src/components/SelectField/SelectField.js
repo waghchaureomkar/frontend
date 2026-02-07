@@ -2,7 +2,7 @@
 import React from "react";
 import { Controller } from "react-hook-form";
 import { TextField, Autocomplete } from "@mui/material";
-import MDBox from "../MDBox";
+import MDBox from "@/components/MDBox";
 
 const SelectField = ({
   control,

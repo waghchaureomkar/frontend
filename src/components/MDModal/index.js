@@ -4,7 +4,7 @@ import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
-import MDBox from "../MDBox";
+import MDBox from "@/components/MDBox";
 // import { makeStyles } from "@mui/styles";
 
 import colors from "@/assets/theme/base/colors";

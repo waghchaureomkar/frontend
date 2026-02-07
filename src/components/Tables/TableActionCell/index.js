@@ -3,8 +3,8 @@ import { useState } from "react";
 import Icon from "@mui/material/Icon";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import MDBox from "../../MDBox";
-import MDTypography from "../../MDTypography";
+import MDBox from "@/components/MDBox";
+import MDTypography from "@/components/MDTypography";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 
 const TableActionCell = ({ options }) => {

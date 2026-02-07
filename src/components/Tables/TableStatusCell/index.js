@@ -1,10 +1,10 @@
 // import PropTypes from "prop-types";
 // import Icon from "@mui/material/Icon";
 import { alpha } from "@mui/material";
-import MDBox from "../../MDBox";
-import MDButton from "../../MDButton";
-import MDTypography from "../../MDTypography";
-import colors from "../../../assets/theme/base/colors";
+import MDBox from "@/components/MDBox";
+import MDButton from "@/components/MDButton";
+import MDTypography from "@/components/MDTypography";
+import colors from "@/assets/theme/base/colors";
 import { borderRadius } from "@mui/system";
 const TableStatusCell = ({ color, status }) => {
   const shadowColor = colors.lightBackgroundMap[color] || colors.lightBackgroundMap.primary;

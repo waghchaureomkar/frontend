@@ -3,20 +3,20 @@ import React, { useEffect, useContext } from "react";
 import MDBox from "@/components/MDBox";
 import MDTypography from "@/components/MDTypography";
 import MDButton from "@/components/MDButton";
-//import vectorIcon from "../../assets/images/vector.png";
-import fileUploadedIcon from "../../assets/images/file-uploaded-icon.png";
-import fileDeleteBtn from "../../assets/images/file-delete-btn-icon.svg";
+//import vectorIcon from "@/assets/images/vector.png";
+import fileUploadedIcon from "@/assets/images/file-uploaded-icon.png";
+import fileDeleteBtn from "@/assets/images/file-delete-btn-icon.svg";
 import Image from "next/image";
 //import UploadFileIcon from "@mui/icons-material/UploadFile";
 import { DialogTitle } from "@mui/material";
 // import { fileUploadStyles } from "./FileUploadStyles";
-import fileUploadErrorIcon from "../../assets/images/file-upload-error-icon.svg";
+import fileUploadErrorIcon from "@/assets/images/file-upload-error-icon.svg";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import { DmoManagement } from "@/pageComponents/dmoManagement/CreateMerchantOnboarding";
-import { uploadFilePath } from "../../constants/config";
-import { commonFileApiFuntion } from "../../services/commonFileApiFuntion";
-import { setSnackbarSlice } from "../../store/slice/snackbar";
-import { setLoader } from "../../store/slice/loader";
+import { uploadFilePath } from "@/lib/constants/config";
+import { commonFileApiFuntion } from "@/services/commonFileApiFuntion";
+import { showSnackbar } from "@/store/slice/snackbar";
+import { setLoader } from "@/store/slice/loader";
 import { useDispatch } from "react-redux";
 import { usePathname } from "next/navigation";
 
@@ -76,7 +76,7 @@ function Fileupload({
           if (response?.status == 200) {
             dispatch(setLoader(false));
             dispatch(
-              setSnackbarSlice({
+              showSnackbar({
                 type: "success",
                 message: response?.data?.message,
               })
@@ -103,7 +103,7 @@ function Fileupload({
               file_uploaded_error: true,
             });
             dispatch(
-              setSnackbarSlice({
+              showSnackbar({
                 type: "error",
                 message: response?.data?.message,
               })
@@ -123,7 +123,7 @@ function Fileupload({
           if (!filetypes.includes(myFile.type)) {
             errMsg = "Invalid file format uploaded";
           }
-          dispatch(setSnackbarSlice({ type: "error", message: errMsg }));
+          dispatch(showSnackbar({ type: "error", message: errMsg }));
           if (errorevent) {
             errorevent(files, errMsg);
           }
@@ -132,7 +132,7 @@ function Fileupload({
     } catch (error) {
       dispatch(setLoader(false));
       dispatch(
-        setSnackbarSlice({
+        showSnackbar({
           type: "error",
           message: error,
         })

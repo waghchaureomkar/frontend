@@ -9,7 +9,7 @@ import snackbarReducer from "./slice/snackbar";
 const persistConfig = {
   key: "root",
   storage: storageSession,
-  whitelist: ["login", "config", "loader", "snackbar"],
+  whitelist: ["login"], // Only persist login - UI state should be ephemeral
 };
 
 const rootReducer = combineReducers({

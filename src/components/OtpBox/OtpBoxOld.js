@@ -1,7 +1,7 @@
 "use client";
 import { TextField } from "@mui/material";
 import { useEffect, useState } from "react";
-import MDBox from "../MDBox";
+import MDBox from "@/components/MDBox";
 import MDTypography from "../MDTypography";
 // import { otpStyles } from "./otpBoxOldStyle";
 import MDProgress from "../MDProgress";

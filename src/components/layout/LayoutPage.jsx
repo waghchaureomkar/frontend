@@ -8,11 +8,11 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { layoutRoute } from "@/lib/constants/layoutPath";
 import routes from "@/routes";
-import Loader from "../Loader/Loader";
-import MDBox from "../MDBox";
-import Navbar from "../Navbar/Navbar";
-import SideBar from "../SideMenu/SideBar";
-import SnackBar from "../SnackBar/SnackBar";
+import Loader from "@/components/Loader/Loader";
+import MDBox from "@/components/MDBox";
+import Navbar from "@/components/Navbar/Navbar";
+import SideBar from "@/components/SideMenu/SideBar";
+import SnackBar from "@/components/SnackBar/SnackBar";
 import { setDrawerOpen, setIsMobile } from "@/store/slice/config";
 
 

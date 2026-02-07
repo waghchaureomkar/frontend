@@ -1,20 +1,20 @@
 "use client";
 import React, { useEffect, useMemo } from "react";
-import SideBar from "../SideMenu/SideBar";
+import SideBar from "@/components/SideMenu/SideBar";
 import { usePathname } from "next/navigation";
-import Navbar from "../Navbar/Navbar";
-import MDBox from "../MDBox";
+import Navbar from "@/components/Navbar/Navbar";
+import MDBox from "@/components/MDBox";
 import { useState } from "react";
-import theme from "../../assets/theme";
-import routes from "../../routes";
+import theme from "@/assets/theme";
+import routes from "@/routes";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { Drawer } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
-import { setDrawerOpen, setIsMobile } from "../../store/slice/config";
-import Loader from "../Loader/Loader";
-import SnackBar from "../SnackBar/SnackBar";
-import { layoutRoute } from "../../lib/constants/layoutPath";
+import { setDrawerOpen, setIsMobile } from "@/store/slice/config";
+import Loader from "@/components/Loader/Loader";
+import SnackBar from "@/components/SnackBar/SnackBar";
+import { layoutRoute } from "@/lib/constants/layoutPath";
 
 const LayoutPage = ({ sideBarProps, children }) => {
   // Omkar W--- ----------->>>

@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import BreadCrumbs from "../BreadCrumb/BreadCrumbs";
+import BreadCrumbs from "@/components/BreadCrumb/BreadCrumbs";
 import {
   navAfterDiv,
   navSec,

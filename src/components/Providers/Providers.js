@@ -11,16 +11,17 @@ import theme from "@/assets/theme";
 const clientSideEmotionCache = createCache({ key: "css", prepend: true });
 
 export function Providers({ children }) {
+  // ThemeProvider is outside Redux so it's available on both server and client
   return (
-    <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <CacheProvider value={clientSideEmotionCache}>
-          <ThemeProvider theme={theme}>
-            <CssBaseline />
+    <CacheProvider value={clientSideEmotionCache}>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <Provider store={store}>
+          <PersistGate loading={null} persistor={persistor}>
             {children}
-          </ThemeProvider>
-        </CacheProvider>
-      </PersistGate>
-    </Provider>
+          </PersistGate>
+        </Provider>
+      </ThemeProvider>
+    </CacheProvider>
   );
 }

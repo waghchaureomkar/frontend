@@ -1,5 +1,5 @@
 
-import MDTypography from "../../MDTypography";
+import MDTypography from "@/components/MDTypography";
 //import { dataTableStyles } from "../DataTable/DataTableStyles";
 
 const TableDefaultCell = ({ value, suffix, cursor, tableName }) => {

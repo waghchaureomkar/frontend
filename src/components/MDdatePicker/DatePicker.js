@@ -4,7 +4,7 @@ import InputField from "../InputField/InputField";
 import { Calendar } from "react-date-range";
 import "react-date-range/dist/styles.css"; // main css file
 import "react-date-range/dist/theme/default.css"; // theme css file
-import MDBox from "../MDBox";
+import MDBox from "@/components/MDBox";
 //import { customDateStyles } from "./DatePickerStyles";
 import { Grow } from "@mui/material";
 import { addDays, format } from "date-fns";

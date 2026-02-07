@@ -1,8 +1,8 @@
 import PropTypes from "prop-types";
-import MDBox from "../../MDBox";
+import MDBox from "@/components/MDBox";
 import Icon from "@mui/material/Icon";
-import colors from "../../../assets/theme/base/colors";
-import borders from "../../../assets/theme/base/borders";
+import colors from "@/assets/theme/base/colors";
+import borders from "@/assets/theme/base/borders";
 
 const DataTableHeadCell = ({
   width,

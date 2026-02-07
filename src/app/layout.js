@@ -1,5 +1,6 @@
 import "@/assets/styles/main.scss";
 import { Providers } from "@/components/Providers/Providers";
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 export const metadata = {
   title: "Frontend App",
@@ -9,11 +10,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>
-        <Providers>
-          {children}
-        </Providers>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <ErrorBoundary>
+          <Providers>
+            {children}
+          </Providers>
+        </ErrorBoundary>
       </body>
     </html>
   );

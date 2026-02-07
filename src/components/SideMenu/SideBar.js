@@ -14,8 +14,8 @@ import ListItemText from "@mui/material/ListItemText";
 import Icon from "@mui/material/Icon";
 import IconButton from "@mui/material/IconButton";
 import MDTypography from "../MDTypography";
-import MDBox from "../MDBox";
-import colors from "../../assets/theme/base/colors";
+import MDBox from "@/components/MDBox";
+import colors from "@/assets/theme/base/colors";
 import Link from "next/link";
 import {
   item,
@@ -24,10 +24,10 @@ import {
   collapseText,
   collapseItem,
 } from "./sideNavitemStyle";
-import { setLoggedInUser } from "../../store/slice/user";
+import { setLoggedInUser } from "@/store/slice/user";
 import { useDispatch, useSelector } from "react-redux";
-import { setLoader } from "../../store/slice/loader";
-import { setSnackbarSlice } from "../../store/slice/snackbar";
+import { setLoader } from "@/store/slice/loader";
+import { setSnackbarSlice } from "@/store/slice/snackbar";
 import { commonApiFunction } from "../../services/commonApiFunction";
 
 const SideBar = ({

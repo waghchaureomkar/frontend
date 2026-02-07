@@ -1,35 +1,36 @@
 /**
  * Date Formatting Utilities
+ * Using date-fns for better tree-shaking and performance
  */
 
-import dayjs from "dayjs";
+import { format, formatDistanceToNow } from "date-fns";
 
 // Format date to DD/MM/YYYY
 export const formatDate = (date) => {
-  return dayjs(date).format("DD/MM/YYYY");
+  return format(new Date(date), "dd/MM/yyyy");
 };
 
 // Format date to DD MMM YYYY
 export const formatDateWithMonth = (date) => {
-  return dayjs(date).format("DD MMM YYYY");
+  return format(new Date(date), "dd MMM yyyy");
 };
 
 // Format date to full format
 export const formatDateFull = (date) => {
-  return dayjs(date).format("DD MMMM YYYY");
+  return format(new Date(date), "dd MMMM yyyy");
 };
 
 // Format date time
 export const formatDateTime = (date) => {
-  return dayjs(date).format("DD/MM/YYYY HH:mm:ss");
+  return format(new Date(date), "dd/MM/yyyy HH:mm:ss");
 };
 
 // Format time only
 export const formatTime = (date) => {
-  return dayjs(date).format("HH:mm:ss");
+  return format(new Date(date), "HH:mm:ss");
 };
 
 // Get relative time (e.g., "2 hours ago")
 export const getRelativeTime = (date) => {
-  return dayjs(date).fromNow();
+  return formatDistanceToNow(new Date(date), { addSuffix: true });
 };

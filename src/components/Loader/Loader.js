@@ -1,6 +1,6 @@
 import React from "react";
 import { CircularProgress } from "@mui/material";
-import MDBox from "../MDBox";
+import MDBox from "@/components/MDBox";
 //import { loaderStyle } from "../../styles/loaderStyles";
 import MDTypography from "../MDTypography";
 

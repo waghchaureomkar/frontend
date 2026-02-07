@@ -1,8 +1,9 @@
 import React, { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Snackbar, Alert } from "@mui/material";
-import MDBox from "../MDBox";
+import MDBox from "@/components/MDBox";
 import { hideSnackbarSlice } from "@/store/slice/snackbar";
+import { sanitizeText } from "@/utils/sanitize";
 
 const SnackBar = () => {
   const dispatch = useDispatch();
@@ -18,6 +19,15 @@ const SnackBar = () => {
     }, 2000);
   }, [snackBarProps?.open]);
 
+  // Sanitize message to prevent XSS attacks
+  const getSafeMessage = () => {
+    if (typeof snackBarProps?.message === "object") {
+      return snackBarProps?.type;
+    }
+    // Sanitize the message before displaying
+    return sanitizeText(snackBarProps?.message || '');
+  };
+
   return (
     <Snackbar
       open={snackBarProps?.open}
@@ -31,7 +41,7 @@ const SnackBar = () => {
           variant="filled"
           className="alert"
         >
-          {typeof snackBarProps?.message ==="object" ? snackBarProps?.type : snackBarProps?.message}
+          {getSafeMessage()}
         </Alert>
       </MDBox>
     </Snackbar>

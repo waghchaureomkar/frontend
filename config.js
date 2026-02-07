@@ -1,5 +1,5 @@
-import dotenv from "dotenv";
-dotenv.config()
+// Next.js automatically loads .env files
+// No need for dotenv.config()
 
 export const envConfig = {
     "URL": process.env.DOMAIN_URL,

@@ -2,7 +2,7 @@
 import React from "react";
 import { Controller } from "react-hook-form";
 import { InputAdornment, TextField } from "@mui/material";
-import MDBox from "../MDBox";
+import MDBox from "@/components/MDBox";
 import { handleKeyDownMobile } from "@/utils/commonFuntions";
 
 const InputField = ({
