@@ -1,0 +1,114 @@
+.loginContainer {
+  position: fixed;
+  inset: 0;
+  padding: 20px;
+  z-index: 140;
+}
+
+.leftSection {
+  top: 0;
+  bottom: 0;
+  left: 16px;
+  right: 0;
+  margin-left: -16px;
+  position: absolute;
+  border-radius: 13px;
+  background: linear-gradient(181deg, #000 -1.1%, #f00 130.37%);
+  padding-right: "30px";
+}
+
+.leftHeadSec {
+  // line-height: 51px;
+  max-width: 350px;
+  display: block;
+  font-weight: lighter;
+}
+
+.landingHead {
+  display: block;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;       // SemiBold
+  font-style: normal;
+  font-size: 25px;        // Display/M was 1000, adjusted to visual 40px
+  line-height: 25px;      // Match the line height exactly as shown
+  letter-spacing: 0%;     // No extra spacing
+  color: #FFFFFF;         // White text
+}
+
+.landingSubHead {
+    display: block;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;       // Medium
+  font-style: normal;
+  font-size: 18px;        // Heading/S, set to match the container's height
+  line-height: 28px;      // Line height matches size (Line Height/500)
+  letter-spacing: 0%;     // No extra spacing as specified
+  color: #FFFFFF;         // If color is white (consistent with your previous style)
+}
+
+.landingText {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;       // Regular weight
+  font-style: normal;
+  font-size: 15px;        // Assuming Font Size/600 maps to 24px (commonly used for large body text)
+  line-height: 20px;      // Matches 48px height container (Line Height/400 likely refers to px)
+  letter-spacing: 0;      // No extra spacing
+  color: #FFFFFF;         // White text as shown
+}
+
+
+.scrollSignup{
+   -ms-overflow-style: none;  /* Internet Explorer 10+ */
+   scrollbar-width: none;  /* Firefox, Safari 18.2+, Chromium 121+ */
+  }
+
+.scrollSignup::-webkit-scrollbar {
+    display: none;  /* Older Safari and Chromium */
+}
+
+.subLeftHead {
+  font-weight: 500;
+  color: #f0f2f5 !important;
+}
+
+.gradientLogoSec {
+  position: absolute;
+  right: 46px;
+  bottom: 35px;
+}
+
+.gradientLogo {
+  position: relative;
+  height: 450px;
+  width: 430px;
+}
+
+.gradientStyle {
+  backdrop-filter: blur(9px);
+  border-radius: 10px;
+  padding: 30px 20px;
+  position: absolute;
+  inset: 40px;
+}
+
+.listItem {
+  color: white !important;
+  font-weight: lighter;
+}
+
+.formSec {
+  max-width: 400px;
+  min-width: 400px;
+  margin: auto;
+  // padding-top: 20px;
+  max-height: 520px;
+  padding-bottom: 20px;
+}
+
+.signuptext {
+  font-size: 12px;
+}
+.blodtext {
+  font-weight: bold;
+  color: #000;
+}

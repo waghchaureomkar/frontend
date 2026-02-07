@@ -1,0 +1,499 @@
+// common css classes
+
+.relative {
+  position: relative !important;
+}
+
+.hide {
+  display: none !important;
+}
+
+.show {
+  display: block !important;
+}
+
+.readOnly {
+  pointer-events: none !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.opacity {
+  opacity: 0.4 !important;
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.MuiInputBase-input.Mui-disabled {
+  background-color: #f0f0f0;
+}
+
+.MuiFormLabel-root{
+  pointer-events: none;
+}
+
+// .disabled{
+//   opacity: 0.4 !important;
+// }
+
+// loader sec css
+
+.loaderSec {
+  position: fixed;
+  align-items: center;
+  justify-content: center;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 100000;
+}
+
+// date range picker css
+
+.calendar-default-selected{
+  & .rdrSelected {
+    background-color: transparent !important;
+  }
+
+  & .rdrDayNumber span{
+    color: #000 !important;
+  }
+}
+
+.rdrSelected,
+.rdrInRange,
+.rdrStartEdge,
+.rdrEndEdge {
+  background-color: #000 !important;
+}
+
+.customTextfield {
+  & .MuiOutlinedInput-input {
+    padding-left: 17px;
+    padding-right: 0px;
+    cursor: pointer;
+    font-size: 13.5px;
+  }
+}
+
+.customDropdownBox {
+  position: absolute;
+  z-index: 1000;
+  background: white;
+  top: 38px;
+  right: 0;
+  margin: 0px 13px;
+  left: 0;
+  border-radius: 7px;
+  padding: 8px;
+  box-shadow: 0rem 0.625rem 0.9375rem -0.1875rem rgba(0, 0, 0, 0.1),
+    0rem 0.25rem 0.375rem -0.125rem rgba(0, 0, 0, 0.05);
+}
+
+.customDateBox {
+  position: absolute;
+  z-index: 1000;
+  background: white;
+  top: 44px;
+  right: 0;
+  border-radius: 7px;
+  padding: 2px 8px 8px 8px;
+  box-shadow: 0rem 0.625rem 0.9375rem -0.1875rem rgba(0, 0, 0, 0.1),
+    0rem 0.25rem 0.375rem -0.125rem rgba(0, 0, 0, 0.05);
+}
+
+.customRangeBox {
+  position: absolute;
+  z-index: 1000;
+  top: 44px;
+  box-shadow: 0rem 0.625rem 0.9375rem -0.1875rem rgba(0, 0, 0, 0.1),
+    0rem 0.25rem 0.375rem -0.125rem rgba(0, 0, 0, 0.05);
+}
+
+.cancelIcon {
+  font-size: 19px !important;
+  cursor: pointer;
+}
+
+.arrowIcon {
+  font-size: 14px !important;
+  margin-right: -15px;
+  color: #000 !important;
+}
+
+// file upload css
+
+.fileUploadBox {
+  text-align: center;
+  padding: 11px 17px 15px 17px;
+  position: relative;
+  border-radius: 4px;
+  border: 1.5px dashed rgba(0, 0, 0, 0.12);
+}
+
+.file-icon-sec {
+  display: flex;
+  align-items: center;
+  position: relative;
+  justify-content: center;
+}
+
+.file-type-txt {
+  position: absolute;
+  font-size: 12px;
+  color: #fff;
+  // left: 10px;
+  top: 18px;
+}
+
+.fileUploadError {
+  background-color: #fceceb !important;
+  border-color: #d92d20 !important;
+}
+
+.file-verified-icon {
+  margin-left: 9px;
+  margin-top: -12px;
+}
+
+.fileUploadSelectBorder {
+  border-color: red;
+}
+
+.attachFileText {
+  background: #f6f8f9;
+  margin-top: 11px;
+  margin-bottom: 4px;
+  border-radius: 3px;
+  padding: 10px 14px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: none;
+  border: 1px solid #c5c3c3;
+}
+
+.fileLabel {
+  //font-weight: regular;
+  //color: #000000de;
+  font-size: 13.5px;
+  margin-bottom: 10px;
+  margin-top: 5px;
+  padding: 0;
+}
+
+.labelFileUpload {
+  position: absolute;
+  opacity: 0;
+  background-color: none;
+  inset: 0;
+  cursor: pointer;
+}
+
+.paragraph {
+  color: #3d525c;
+  text-align: center;
+}
+
+.para1 {
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.87);
+  margin-top: 6px;
+}
+
+.para2 {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-top: 7px;
+}
+
+.attachIcon {
+  margin-right: 5px;
+}
+
+.fileSize {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+  display: block;
+}
+
+.fileName {
+  margin-left: 15px;
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.removeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  min-height: 0px;
+  padding: 0px;
+  font-size: 14px;
+  min-width: 0px;
+
+  &:hover {
+    background: none !important;
+  }
+}
+
+.uploadIcon {
+  font-size: 27px;
+  background: rgba(25, 118, 210, 0.12);
+  padding: 8px;
+  height: 46px;
+  width: 46px;
+  border-radius: 64px;
+  color: #1976d2;
+}
+
+.uploadIcon2 {
+  font-size: 27px;
+  background: rgba(211, 47, 47, 0.04);
+  padding: 6px;
+  height: 34px;
+  width: 34px;
+  border-radius: 64px;
+  color: #d32f2f;
+}
+
+.file-upload-error {
+  color: red;
+  font-size: 13px;
+}
+
+// otp box css
+
+.inputField {
+  display: flex;
+  justify-content: space-around;
+}
+
+.inputFieldBox {
+  box-sizing: border-box;
+  margin: 5px;
+
+  & input {
+    text-align: center;
+    width: 27px;
+    height: 33px;
+
+    &::-webkit-inner-spin-button {
+      appearance: "none";
+    }
+  }
+
+  & .MuiOutlinedInput-root {
+    font-size: 50px;
+  }
+}
+
+.resendProgress {
+  display: flex;
+  justify-content: left;
+  align-items: left;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  padding: 0px 15px;
+}
+
+// snackbar css
+
+.snackBarSection {
+  max-width: 275px;
+  position: fixed;
+  top: 62px;
+  right: 48px;
+  z-index: 1500;
+}
+
+.snackBar {
+  z-index: 1800;
+  position: relative !important;
+  margin-bottom: 18px;
+  justify-content: flex-end !important;
+}
+
+.animatedItem {
+  animation: myEffect 0.5s ease-in-out;
+}
+
+@keyframes myEffect {
+  0% {
+    transform: translateX(200px);
+  }
+  50% {
+    transform: translateX(0px);
+  }
+  75% {
+    transform: translateX(30px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+.alert {
+  width: 100%;
+  color: white !important;
+  box-shadow: 0px 3px 5px -1px rgba(0, 0, 0, 0.2),
+    0px 6px 10px 0px rgba(0, 0, 0, 0.14), 0px 1px 18px 0px rgba(0, 0, 0, 0.12);
+  & .MuiAlert-message {
+    font-size: 14px !important;
+  }
+  & .MuiAlert-icon {
+    padding: 9px 0px !important;
+  }
+}
+
+.paginationSec {
+  & .MuiPaginationItem-page {
+    color: #6e6c6c;
+    border: 1px solid #b3afaf;
+    font-size: 14.7px;
+    font-weight: 500;
+  }
+
+  & .Mui-selected {
+    background-color: #000 !important;
+    color: white !important;
+    border: none !important;
+  }
+
+  & .MuiPagination-ul li:last-child {
+    button {
+      color: #6e6c6c;
+      border: 1px solid #b3afaf;
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+
+  & .MuiPagination-ul li:first-of-type {
+    button {
+      color: #6e6c6c;
+      border: 1px solid #b3afaf;
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+
+  & .MuiPaginationItem-ellipsis {
+    font-size: 23px;
+    font-weight: 500;
+    min-width: 30px;
+  }
+}
+
+.tableContainer {
+  box-shadow: none;
+  width: auto;
+  margin: 0px 20px;
+}
+
+.entriesSec {
+  & .MuiOutlinedInput-input.MuiSelect-select {
+    padding: 6px 11px !important;
+    width: 4rem;
+  }
+  &:hover fieldset {
+    border: 1px solid #c4c4c4 !important;
+  }
+  &.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border: 1px solid #c4c4c4 !important;
+  }
+  & .MuiSelect-icon {
+    display: block;
+    transform: scale(1.4);
+  }
+}
+
+.zeroData {
+  height: 270px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  left: 0;
+}
+
+.zeroDataTxt {
+  font-weight: 500;
+  font-size: 17px;
+  color: #3d525c;
+}
+
+.actionOneButton {
+  display: inline;
+  color: #1976d2;
+  font-weight: 500;
+  font-size: 13.5px;
+  padding: 0px 4px !important;
+  min-height: unset !important;
+  min-width: unset !important;
+  text-transform: capitalize;
+  &:hover {
+    background: none;
+  }
+}
+
+.actionSticky {
+  position: sticky;
+  right: 0;
+  background: white;
+  width: 50px;
+}
+
+.tableActionCell {
+  cursor: pointer;
+  font-weight: bold;
+  border: 1px solid;
+  padding: 2px 0;
+  width: 1.075em;
+  height: 1.2em;
+  position: relative;
+  top: 8px;
+  border-radius: 0.25rem;
+  // border-color: info;
+}
+
+.tableStatusCell {
+  cursor: default;
+  padding: 14px 19px !important;
+  min-height: unset !important;
+  min-width: unset !important;
+}
+
+.actionColumn {
+  min-width: 150px;
+  max-width: 300px;
+}
+
+.tableTd {
+  &:hover {
+    background: #00c4ff1c;
+    cursor: pointer;
+  }
+}
+
+.tableDefaultCell {
+  color: #7b809a !important;
+  display: block;
+  line-height: 1.6;
+  padding-right: 25px;
+  max-width: 300px;
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+  display: none !important;
+}
+
+.error-text {
+  color: red !important;
+  font-size: 11.5px !important;
+  margin: 2px 0 0 2px;
+}

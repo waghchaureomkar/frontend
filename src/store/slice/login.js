@@ -4,6 +4,8 @@ const initialState = {
   user: null,
   token: null,
   isAuthenticated: false,
+  userDetails: {},
+  renderCount: 0,
 };
 
 const loginSlice = createSlice({
@@ -19,9 +21,19 @@ const loginSlice = createSlice({
       state.user = null;
       state.token = null;
       state.isAuthenticated = false;
+      state.userDetails = {};
+    },
+    setUserDetails: (state, action) => {
+      state.userDetails = action.payload.userDetails;
+      state.token = action.payload.userDetails?.token;
+      state.isAuthenticated = true;
+    },
+    setRenderCount: (state, action) => {
+      state.renderCount = action.payload.renderCount;
     },
   },
 });
 
-export const { setLogin, setLogout } = loginSlice.actions;
+export const { setLogin, setLogout, setUserDetails, setRenderCount } =
+  loginSlice.actions;
 export default loginSlice.reducer;
