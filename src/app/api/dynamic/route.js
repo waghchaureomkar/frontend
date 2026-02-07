@@ -1,18 +1,44 @@
 import { endPoints, getApiPort } from "@/services/endpoints";
 import apiUtils, { HTTP_STATUS } from "@/utils/api";
-import { post } from "@/utils/apliclient";
+import axios from "axios";
 import { NextResponse } from "next/server";
+import { envConfig } from "@/config";
 
 /**
  * Dynamic API Route - Proxy endpoint for all API calls
  * Author: Omkar Waghchaure
  *
  * This endpoint acts as a proxy between frontend and backend
- * - Handles encryption/decryption
- * - Forwards requests to appropriate backend services
+ * - Forwards requests to appropriate backend services (NO encryption)
  * - Manages authentication tokens
  * - Logs requests in development
+ * - Converts backend response format to frontend format
  */
+
+/**
+ * Transform backend response format to frontend format
+ * Backend: { success, code, message, data, meta }
+ * Frontend: { statusCode, status, response, message }
+ */
+function transformBackendResponse(backendResponse, httpStatus = 200) {
+  // If already in frontend format, return as is
+  if (backendResponse?.statusCode && backendResponse?.status) {
+    return backendResponse;
+  }
+
+  // Backend response format
+  const { success, code, message, data, error } = backendResponse;
+
+  // Transform to frontend format
+  return {
+    statusCode: httpStatus,
+    status: success ? "SUCCESS" : "FAILURE",
+    message: message || (success ? "Operation successful" : "Operation failed"),
+    response: data || null,
+    error: error || null,
+    code: code || null,
+  };
+}
 
 export async function POST(request) {
   const startTime = Date.now();
@@ -61,20 +87,20 @@ export async function POST(request) {
       ip,
     });
 
-    // Forward request to backend
-    const result = await post(
-      url,
-      {
-        ...payload,
-        nextjs_req: true, // Flag to indicate request from Next.js
-      },
-      apiPort,
+    // Build full backend URL
+    const backendUrl = `${envConfig.URL}:${apiPort}/${url}`;
+
+    // Forward request to backend (NO encryption)
+    const result = await axios.post(
+      backendUrl,
+      payload || {}, // Send payload as-is without encryption
       {
         headers: {
-          AUTHORIZATION: token || "",
-          requesterIp: ip,
-          origin: origin || "",
-          "user-agent": userAgent,
+          "Content-Type": "application/json",
+          Authorization: token ? `Bearer ${token}` : "",
+          "X-Forwarded-For": ip,
+          Origin: origin || "",
+          "User-Agent": userAgent,
         },
         timeout: 30000, // 30 seconds timeout
       }
@@ -83,15 +109,21 @@ export async function POST(request) {
     // Calculate response time
     const responseTime = Date.now() - startTime;
 
+    // Transform backend response to frontend format
+    const transformedResponse = transformBackendResponse(
+      result.data,
+      result.status || 200
+    );
+
     // Log response using utility
     apiUtils.logResponse(key, {
-      statusCode: result.data?.statusCode,
-      status: result.data?.status,
+      statusCode: transformedResponse.statusCode,
+      status: transformedResponse.status,
       responseTime: `${responseTime}ms`,
     });
 
     // Return successful response
-    return NextResponse.json(result.data);
+    return NextResponse.json(transformedResponse);
   } catch (error) {
     // Calculate error response time
     const errorTime = Date.now() - startTime;
@@ -106,7 +138,18 @@ export async function POST(request) {
       });
     }
 
-    // Return formatted error response using utility
+    // If backend returned an error response, transform it
+    if (error?.response?.data) {
+      const backendError = error.response.data;
+      const httpStatus = error.response.status || 500;
+
+      // Transform backend error response
+      const transformedError = transformBackendResponse(backendError, httpStatus);
+
+      return NextResponse.json(transformedError, { status: httpStatus });
+    }
+
+    // For network/timeout errors, use utility
     return apiUtils.errorResponse(NextResponse, error);
   }
 }
@@ -118,7 +161,7 @@ export async function GET() {
   return NextResponse.json({
     name: "Dynamic API Endpoint",
     version: "1.0.0",
-    description: "Proxy endpoint for all backend API calls with encryption",
+    description: "Proxy endpoint for all backend API calls (direct, no encryption)",
 
     usage: {
       method: "POST",
@@ -143,12 +186,13 @@ export async function GET() {
     },
 
     features: [
-      "Automatic request/response encryption",
+      "Direct backend communication (no encryption)",
       "Token-based authentication",
       "Request validation",
       "Error handling",
       "Development logging",
       "Response time tracking",
+      "Backend response format transformation",
     ],
 
     availableEndpoints: Object.keys(endPoints),

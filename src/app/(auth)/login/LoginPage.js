@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
-const LoginPage = ({ setIsOtp, setData }) => {
+const LoginPage = ({ setIsOtp, setData, onLoginSuccess }) => {
   // states --- Omkar Waghchaure ---------------------------------------------->>>
 
   const {
@@ -33,12 +33,26 @@ const LoginPage = ({ setIsOtp, setData }) => {
   // api calling ----------------------------------------------->>>
   const onsubmit = async (values) => {
     try {
-      const request = { key: "aurhfhi", payload: values };
-      const res = await commonApiFunction(request);
+      // Map username to email for backend
+      const payload = {
+        email: values.username,
+        password: values.password,
+      };
+
+      // Use direct login endpoint from backend
+      const request = { key: "login", payload };
+      const res = await commonApiFunction(request, true, true, false);
+
+      // Backend response format: { success, code, message, data: { user, accessToken } }
+      // Frontend expects: { statusCode, status, response }
+      // The dynamic API route should handle this conversion
       const { statusCode, response, status } = res?.data;
-      if (statusCode == 200 && status == "SUCCESS") {
-        setData({ ...response, ...values });
-        setIsOtp(true);
+
+      if (statusCode === 200 && status === "SUCCESS") {
+        // Call success handler from parent
+        if (onLoginSuccess) {
+          onLoginSuccess(response);
+        }
       }
     } catch (error) {
       console.error("=====error::", error);

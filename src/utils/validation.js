@@ -15,6 +15,8 @@ export const REGEX = {
   businessName: /^(?!.*\s{2})(?!\s)(?!.*\s$)[A-Za-z0-9:;,.\/\- ]{1,72}$/,
   websiteUrl:
     /^((https?:\/\/)|www\.)((localhost)|((\d{1,3}\.){3}\d{1,3})|([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})(:\d{1,5})?(\/[^\s?#]*)?(\?[^\s#]*)?(\#[^\s]*)?$/,
+  // Backend password regex: 8-32 chars, at least 1 uppercase, 1 lowercase, 1 number, 1 special char (@$!%*?&#)
+  password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{8,32}$/,
 };
 
 // Email validation
