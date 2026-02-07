@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { setUserDetails } from "@/store/slice/login";
+import { setAuthToken } from "@/utils/cookies";
 import LoginPage from "./LoginPage";
 
 /**
@@ -24,12 +25,15 @@ function Login() {
     // Store user details in Redux
     dispatch(setUserDetails({ userDetails: user }));
 
-    // Store token in localStorage (SSR safe)
+    // Store token in secure httpOnly cookie
+    setAuthToken(accessToken);
+
+    // Also keep in localStorage for backward compatibility
     if (typeof window !== "undefined") {
       localStorage.setItem("token", accessToken);
     }
 
-    // Navigate to dashboard
+    // Navigate to dashboard (middleware will handle redirect if needed)
     router.push("/dashboard");
   };
 

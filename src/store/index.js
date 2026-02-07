@@ -5,6 +5,7 @@ import configReducer from "./slice/config";
 import loaderReducer from "./slice/loader";
 import loginReducer from "./slice/login";
 import snackbarReducer from "./slice/snackbar";
+import userReducer from "./slice/user";
 
 const persistConfig = {
   key: "root",
@@ -17,6 +18,7 @@ const rootReducer = combineReducers({
   login: loginReducer,
   loader: loaderReducer,
   snackbar: snackbarReducer,
+  user: userReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

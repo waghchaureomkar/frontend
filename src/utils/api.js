@@ -259,12 +259,19 @@ const apiUtils = {
 
   /**
    * Check if request has valid authorization
+   * Checks cookies first, then headers
    * @param {Request} request - Next.js Request object
    * @returns {Object} { isValid, token }
    */
   checkAuth(request) {
-    const token = request.headers.get("token") ||
-                  request.headers.get("authorization")?.replace("Bearer ", "");
+    // Check cookie first (most secure)
+    const cookieToken = request.cookies?.get("auth_token")?.value;
+
+    // Fall back to headers
+    const headerToken = request.headers.get("token") ||
+                        request.headers.get("authorization")?.replace("Bearer ", "");
+
+    const token = cookieToken || headerToken;
 
     return {
       isValid: !!token,

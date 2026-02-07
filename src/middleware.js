@@ -42,15 +42,10 @@ export function middleware(request) {
     pathname.startsWith(route)
   );
 
-  // Check if route is public
-  const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
-
   // Redirect logic
   if (isProtectedRoute && !isAuthenticated) {
     // Redirect to login if accessing protected route without token
-    const loginUrl = new URL('/login', request.url);
-    loginUrl.searchParams.set('redirect', pathname); // Save redirect path
-    return NextResponse.redirect(loginUrl);
+    return NextResponse.redirect(new URL('/login', request.url));
   }
 
   if (isAuthRoute && isAuthenticated) {

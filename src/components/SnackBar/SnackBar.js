@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Snackbar, Alert } from "@mui/material";
 import MDBox from "@/components/MDBox";
-import { hideSnackbarSlice } from "@/store/slice/snackbar";
+import { hideSnackbar } from "@/store/slice/snackbar";
 import { sanitizeText } from "@/utils/sanitize";
 
 const SnackBar = () => {
@@ -10,7 +10,7 @@ const SnackBar = () => {
   const snackBarProps = useSelector((state) => state?.snackbar);
 
   const handleClose = () => {
-    dispatch(hideSnackbarSlice());
+    dispatch(hideSnackbar());
   };
 
   useEffect(() => {
