@@ -9,9 +9,32 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@hookform/resolvers": "^5.2.2",
+    "@mui/icons-material": "^7.3.7",
+    "@mui/material": "^7.3.7",
+    "@reduxjs/toolkit": "^2.11.2",
+    "axios": "^1.13.4",
+    "chroma-js": "^3.2.0",
+    "date-fns": "^4.1.0",
+    "dayjs": "^1.11.19",
+    "dotenv": "^17.2.4",
+    "google-libphonenumber": "^3.2.44",
+    "js-file-download": "^0.4.12",
     "next": "16.1.6",
+    "prop-types": "^15.8.1",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-date-range": "^2.0.1",
+    "react-dom": "19.2.3",
+    "react-hook-form": "^7.71.1",
+    "react-international-phone": "^4.7.0",
+    "react-redux": "^9.2.0",
+    "redux": "^5.0.1",
+    "redux-persist": "^6.0.0",
+    "sass": "^1.97.3",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "eslint": "^9",
